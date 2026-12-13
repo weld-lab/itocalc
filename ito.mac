@@ -1,0 +1,25 @@
+ito_reduce(expr) := block(
+  [ito_rules],
+  ito_rules : [dW^2 = dt, dt^2 = 0, dt*dW = 0],
+  fullratsubst(ito_rules, expr)
+)$
+
+
+ito_diff(expr, [vars]) := block(
+    [result : 0, v, w],
+
+    /* first order */
+    for v in vars do
+        result : result + diff(expr, v[1])*v[2],
+
+    /* second order */
+    for v in vars do
+        for w in vars do
+            result : result
+                + 1/2*diff(expr, v[1], 1, w[1], 1)
+                     *v[2]*w[2],
+
+    ito_reduce(result)
+)$
+
+
