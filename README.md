@@ -18,7 +18,7 @@ for now, the scope is limited to brownian diffusion processes.
 - [x] infinitesimal quadratic covariation (`ito_qcov`)
 - [x] quadratic covariation matrix (`ito_qcov_matrix`)
 - [x] diffusion coefficient (`ito_diffusion`)
-- [ ] diffusion matrix
+- [x] diffusion matrix (`ito_diffusion_matrix`)
 
 ### expectation and moments
 
