@@ -33,7 +33,17 @@ ito_diff(expr, algebra, [vars]) := block(
     ito_reduce(result, algebra)
 )$
 
+
+/* helpers */
 ito_drift(expr) := coeff(expand(expr), dt, 1)$
 ito_noise_amplitude(expr, noise) := coeff(expand(expr), noise, 1)$
-ito_quadratic_variation(expr, algebra) := ito_reduce(expr^2, algebra)$
-ito_diffusion(expr, algebra) := 1/2 * ito_drift( ito_quadratic_variation(expr, algebra) )$
+ito_quadratic_var(expr, algebra) := ito_reduce(expr^2, algebra)$
+ito_diffusion(expr, algebra) := 1/2 * coeff(expand(ito_reduce(expr^2, algebra)), dt)$
+ito_quadratic_cov(dx, dy, algebra) := ito_reduce(dx*dy, algebra)$
+ito_cov_matrix(dvars, algebra) := block(
+  [n : length(dvars)],
+  genmatrix(
+    lambda([i,j], ito_quadratic_cov(dvars[i], dvars[j], algebra)),
+      n,n
+  )
+)$
