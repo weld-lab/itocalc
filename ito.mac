@@ -32,3 +32,5 @@ ito_diff(expr, algebra, [vars]) := block(
 
     ito_reduce(result, algebra)
 )$
+
+ito_drift(expr) := coeff(expand(expr), dt, 1)$
