@@ -1,11 +1,22 @@
-ito_reduce(expr) := block(
-  [ito_rules],
-  ito_rules : [dW^2 = dt, dt^2 = 0, dt*dW = 0],
-  fullratsubst(ito_rules, expr)
+ito_make_algebra(noises, correlation) := block(
+  [result : [dt^2 = 0], n : length(noises), i, j],
+
+  for i : 1 thru n do
+      result : endcons(dt*noises[i] = 0, result),
+
+  for i : 1 thru n do
+    for j : i thru n do
+       result : endcons(noises[i]*noises[j] = correlation[i,j]*dt, result),
+
+
+  result
 )$
 
 
-ito_diff(expr, [vars]) := block(
+ito_reduce(expr, algebra) := fullratsubst(algebra, expr)$
+
+
+ito_diff(expr, algebra, [vars]) := block(
     [result : 0, v, w],
 
     /* first order */
@@ -19,7 +30,5 @@ ito_diff(expr, [vars]) := block(
                 + 1/2*diff(expr, v[1], 1, w[1], 1)
                      *v[2]*w[2],
 
-    ito_reduce(result)
+    ito_reduce(result, algebra)
 )$
-
-
